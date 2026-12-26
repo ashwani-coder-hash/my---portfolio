@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistics Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Logistics Dashboard</h1>
+    <p>Shipment Tracking and Management System</p>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <div class="summary-card"><h3>Total Shipments</h3><p id="totalCount">0</p></div>
+      <div class="summary-card"><h3>In Transit</h3><p id="transitCount">0</p></div>
+      <div class="summary-card"><h3>Delivered</h3><p id="deliveredCount">0</p></div>
+      <div class="summary-card"><h3>Pending</h3><p id="pendingCount">0</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Add New Shipment</h2>
+      <form id="shipmentForm">
+        <div class="form-grid">
+          <label>Motor carrier(Mc)
+            <input id="shipmentId" required placeholder="SHP-101">
+          </label>
+          <label>Load Number
+            <input id="loadNumber" required placeholder="LOAD-101">
+          </label>
+          <label>Broker Name
+            <input id="customerName" required placeholder="Customer name">
+          </label>
+          <label>Driver Name
+            <input id="driverName" required placeholder="Driver name">
+          </label>
+          <label>Origin
+            <input id="origin" required placeholder="Pickup city">
+          </label>
+          <label>Destination
+            <input id="destination" required placeholder="Delivery city">
+          </label>
+          <label>Pickup Date
+            <input type="date" id="pickupDate" required>
+          </label>
+          <label>Pickup Time Window
+            <input type="text" id="pickupTime" required placeholder="08:00 AM - 10:00 AM">
+          </label>
+          <label>Delivery Date
+            <input type="date" id="deliveryDate" required>
+          </label>
+          <label>Delivery Time Window
+            <input type="text" id="deliveryTime" required placeholder="02:00 PM - 05:00 PM">
+          </label>
+          <label>Temperature (°C)
+            <input type="number" id="temperature" step="0.1" placeholder="Example: 4">
+          </label>
+          <label>Rate of Load
+            <input type="number" id="rateOfLoad" step="0.01" min="0" required placeholder="Example: 1500">
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="Pending">Pending</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Add Shipment</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="table-heading">
+        <h2>Shipment Details</h2>
+        <input type="search" id="searchInput"
+          placeholder="Search shipment, customer, driver or load">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shipment ID</th>
+              <th>Load Number</th>
+              <th>Customer</th>
+              <th>Driver</th>
+              <th>Origin</th>
+              <th>Destination</th>
+              <th>Pickup Date</th>
+              <th>Pickup Window</th>
+              <th>Delivery Date</th>
+              <th>Delivery Window</th>
+              <th>Temperature</th>
+              <th>Rate of Load</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="shipmentTable"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty-message" hidden>
+        No shipments found.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Logistics Dashboard | Student Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
